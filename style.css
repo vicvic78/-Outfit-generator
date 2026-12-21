@@ -1,0 +1,202 @@
+@font-face {
+  font-family: Inter;
+  src: url("assets/Inter-Bold.ttf");
+  font-weight: 700;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  --bord: clamp(18px, 3.6vmin, 52px);
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 300px;
+  padding: var(--bord);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: white;
+  color: #080808;
+  font-family: Inter, Arial, sans-serif;
+  font-weight: 700;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible { outline: 2px dashed currentColor; outline-offset: 4px; }
+
+header {
+  position: absolute;
+  inset: var(--bord) var(--bord) auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 1;
+}
+h1 {
+  margin: 0 0 0 -.055em;
+  font-size: clamp(32px, 6.7vmin, 104px);
+  text-transform: uppercase;
+  letter-spacing: -.083em;
+  line-height: .83;
+}
+#grille, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#grille {
+  pointer-events: auto;
+  gap: 18px;
+  min-height: 44px;
+  margin-top: -7px;
+}
+.compte, .ref {
+  text-transform: uppercase;
+  font: 500 clamp(11px, 1.65vmin, 18px)/1 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em;
+}
+.icone-grille {
+  display: block;
+  width: 21px;
+  height: 21px;
+  background:
+    linear-gradient(white 3px, transparent 3px) 0 -3px / 8px 8px,
+    linear-gradient(90deg, white 3px, transparent 3px) -3px 0 / 8px 8px,
+    currentColor;
+}
+#grille[aria-expanded=true] .icone-grille {
+  transform: rotate(45deg);
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+}
+
+/* Deux images transparentes de mêmes dimensions, superposées. */
+.avatar { position: relative; }
+.avatar img:not(.bijou) { image-rendering: pixelated; }
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+main { min-height: 0; position: relative; }
+.cabine {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 9vh 0 3vh;
+  container-type: size;
+  --taille: min(88cqh, 118cqw);
+}
+.cabine .avatar {
+  height: var(--taille);
+  aspect-ratio: 2 / 3;
+}
+.avatar .bijou {
+  height: 6.7%;
+  top: -9.6%;
+  object-fit: contain;
+  animation: flotter 3s ease-in-out infinite;
+}
+.avatar::before {
+  content: "";
+  position: absolute;
+  inset: 95.5% 14% 0%;
+  background: radial-gradient(ellipse, #0002, transparent 70%);
+}
+@keyframes flotter { 50% { transform: translateY(-7%); } }
+.fleches {
+  position: absolute;
+  left: 50%;
+  width: min(100%, 83cqh);
+  display: flex;
+  justify-content: space-between;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.haut { top: calc(9vh + 50cqh + var(--taille) * .056); }
+.bas { top: calc(9vh + 50cqh + var(--taille) * .24); }
+.fleches button {
+  width: clamp(46px, 7vmin, 90px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+.fleches button::before {
+  content: "";
+  width: 30%;
+  aspect-ratio: .82;
+  background: currentColor;
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+.fleches button + button { transform: rotate(180deg); }
+.fleches button:active::before { scale: .8; }
+@media (hover: hover) {
+  .fleches button:hover::before { translate: -4px; }
+  #grille:hover { opacity: .6; }
+}
+
+.ref { flex: 1; }
+.ref:last-child { text-align: right; }
+.ref span { margin-left: .4em; }
+#annonce { position: absolute; clip-path: inset(50%); }
+#looks {
+  height: 100%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  width: min(100%, 78vh);
+  padding: 0 0 2vh;
+}
+#looks button { position: relative; display: grid; place-items: center; }
+#looks .avatar { height: min(95%, 32.5vw); aspect-ratio: 2 / 3; }
+#looks button[aria-current=true]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 50%;
+  height: 2px;
+  background: currentColor;
+}
+@media (hover:hover) { #looks button:hover { background: #f5f5f5; } }
+@media (max-aspect-ratio: 3/2) {
+  body { grid-template-rows: auto 1fr auto; }
+  header { position: static; }
+  .cabine { padding: 9vh 0 4vh; }
+  h1 { font-size: clamp(26px, min(8.7vw, 5.3vh), 60px); }
+  #grille { gap: 12px; }
+  #looks { padding-top: 2vh; }
+}
+
+@media (max-height: 550px) {
+  body { --bord: 12px; }
+  h1 { font-size: 24px; }
+  #looks { width: min(100%, 67vh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar .bijou { animation: none; }
+}
+@media (min-aspect-ratio: 3/2) and (max-height: 560px) {
+  h1 { font-size: min(5.2vh, 3.2vw); }
+}
+@media (min-aspect-ratio: 3/2) and (max-height: 350px) {
+  .fleches { width: 94cqh; }
+}
