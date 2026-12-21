@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Outfit Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Outfit<br>Generator</h1>
+    <button id="grille" aria-expanded="false" aria-controls="looks" aria-label="Afficher les 16 tenues">
+      <span class="compte"><span id="numero">01</span> / 16</span>
+      <span class="icone-grille" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="cabine" aria-label="Cabine d’essayage">
+      <div class="avatar">
+        <img id="bas" src="assets/plis.webp" alt="Jupe plissée et bottes">
+        <img id="haut" src="assets/drape.webp" alt="Haut drapé noir">
+        <img class="bijou" src="assets/etoile.svg" alt="">
+      </div>
+      <div class="fleches haut">
+        <button aria-label="Haut précédent" id="hautMoins"></button>
+        <button aria-label="Haut suivant" id="hautPlus"></button>
+      </div>
+      <div class="fleches bas">
+        <button aria-label="Bas précédent" id="basMoins"></button>
+        <button aria-label="Bas suivant" id="basPlus"></button>
+      </div>
+    </section>
+    <div id="looks" aria-label="Les 16 tenues" role="group" hidden></div>
+  </main>
+
+  <footer>
+    <span class="ref">Top <span id="ref-haut">01</span></span>
+    <span class="ref">Bottom <span id="ref-bas">01</span></span>
+  </footer>
+  <span id="annonce" aria-live="polite"></span>
+</body>
+</html>
