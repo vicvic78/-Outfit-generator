@@ -2,17 +2,17 @@ const imageHaut = document.querySelector("#haut");
 const imageBas = document.querySelector("#bas");
 
 const hauts = [
-  "drape.webp",
-  "ivoire.webp",
-  "cuir.webp",
-  "maille.webp"
+  "assets/drape.webp",
+  "assets/ivoire.webp",
+  "assets/cuir.webp",
+  "assets/maille.webp"
 ];
 
 const bas = [
-  "plis.webp",
-  "tailleur.webp",
-  "satin.webp",
-  "voile.webp"
+  "assets/plis.webp",
+  "assets/tailleur.webp",
+  "assets/satin.webp",
+  "assets/voile.webp"
 ];
 
 // Chaque tableau a son propre index. La première pièce porte le numéro 0.
